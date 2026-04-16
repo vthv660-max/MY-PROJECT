@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinguaStart — Школа иностранных языков</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+    /* -----------------------------------------------------------
+       1. CSS ПЕРЕМЕННЫЕ И БАЗОВЫЕ СТИЛИ (Для раздела 2.3)
+    ----------------------------------------------------------- */
+    :root {
+      --primary-blue: #4A90E2;    /* Акцентный синий */
+      --accent-orange: #F5A623;  /* Оранжевый для кнопок */
+      --text-dark: #333333;      /* Темный текст */
+      --bg-light: #FFFFFF;       /* Белый фон */
+      --gray-light: #F4F7F6;     /* Светло-серый для секций */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif; /* Основной шрифт */
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Montserrat', sans-serif; /* Шрифт для заголовков */
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    a { text-decoration: none; color: inherit; transition: 0.3s; }
+    ul { list-style: none; }
+
+    /* КНОПКИ */
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background-color: var(--accent-orange);
+      color: white;
+      border-radius: 5px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background-color: #e0961f; }
+
+    /* Обертка для контента */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section { padding: 60px 0; }
+
+    /* -----------------------------------------------------------
+       2. СТИЛИ ДЛЯ HTML-СТРУКТУРЫ (Для раздела 2.4)
+    ----------------------------------------------------------- */
+    
+    /* ШАПКА (Header) с использованием Flexbox */
+    header {
+      background-color: white;
+      padding: 20px 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo { font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 700; color: var(--primary-blue); }
+    
+    .nav-menu { display: flex; gap: 30px; }
+    .nav-menu a:hover { color: var(--primary-blue); }
+
+    /* ПЕРВЫЙ ЭКРАН (Hero Section) */
+    .hero {
+      background-color: var(--gray-light);
+      padding: 150px 0 100px; /* Отступ сверху для фиксированной шапки */
+      text-align: center;
+    }
+
+    .hero h1 { font-size: 48px; margin-bottom: 20px; }
+    .hero p { font-size: 18px; color: #666; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+    /* БЛОК КУРСОВ (с использованием CSS Grid) */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* 3 колонки */
+      gap: 30px;
+    }
+
+    .course-card {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      text-align: center;
+      border: 1px solid #eee;
+    }
+
+    .course-card h3 { color: var(--text-dark); margin-bottom: 15px; }
+    .course-card p { color: #666; margin-bottom: 20px; font-size: 15px; }
+    .price { display: block; font-size: 20px; font-weight: bold; color: var(--primary-blue); margin-bottom: 20px; }
+
+    /* ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ (FAQ / Аккордеон) */
+    .faq { background-color: var(--gray-light); }
+    .faq-item { background-color: white; margin-bottom: 15px; border-radius: 5px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.03); cursor: pointer; }
+    
+    .faq-question { padding: 20px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; color: var(--text-dark); }
+    .faq-question::after { content: '+'; font-size: 20px; color: var(--primary-blue); transition: 0.3s; }
+    
+    .faq-answer { max-height: 0; padding: 0 20px; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; color: #666; }
+
+    /* Стили для активного состояния аккордеона (управляется JS) */
+    .faq-item.active .faq-answer { max-height: 200px; padding: 0 20px 20px; }
+    .faq-item.active .faq-question::after { transform: rotate(45deg); content: '+'; }
+
+    /* ФОРМА ОБРАТНОЙ СВЯЗИ */
+    .contact-form { max-width: 600px; margin: 0 auto; background-color: white; padding: 40px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: var(--text-dark); }
+    
+    .form-control { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; }
+    .form-control:focus { outline: none; border-color: var(--primary-blue); }
+
+    /* ПОДВАЛ (Footer) */
+    footer { background-color: var(--text-dark); color: white; padding: 40px 0; text-align: center; }
+    footer p { margin-bottom: 10px; font-size: 14px; opacity: 0.8; }
+
+    /* -----------------------------------------------------------
+       3. CSS АДАПТИВНОСТЬ (Media Queries для раздела 2.4)
+    ----------------------------------------------------------- */
+    
+    /* Для планшетов (до 768px) */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 36px; }
+      .courses-grid { grid-template-columns: repeat(2, 1fr); /* 2 колонки */ }
+      .nav-menu { display: none; /* Скрываем меню для мобильных */ }
+    }
+
+    /* Для мобильных (до 480px) */
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 28px; }
+      .courses-grid { grid-template-columns: 1fr; /* 1 колонка */ }
+      .hero p { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="logo">LinguaStart</div>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#courses">Курсы</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="btn">Записаться</a>
+    </div>
+  </header>
+
+  <section class="hero" id="about">
+    <div class="container">
+      <h1>Изучай языки легко</h1>
+      <p>Открой для себя мир возможностей с LinguaStart. Профессиональные преподаватели, современные методики и гибкий график обучения для каждого.</p>
+      <a href="#courses" class="btn">Выбрать курс</a>
+    </div>
+  </section>
+
+  <section class="courses" id="courses">
+    <div class="container">
+      <h2>Наши популярные направления</h2>
+      <div class="courses-grid">
+        
+        <div class="course-card">
+          <h3>Английский (General)</h3>
+          <p>Разговорный курс для путешествий и общения. Уровни от A1 до C1.</p>
+          <span class="price">4500 сом / мес</span>
+          <a href="#contact" class="btn">Узнать больше</a>
+        </div>
+
+        <div class="course-card">
+          <h3>Японский язык</h3>
+          <p>Подготовка к JLPT (N5-N3). Изучение хираганы, катаканы и кандзи.</p>
+          <span class="price">5000 сом / мес</span>
+          <a href="#contact" class="btn">Записаться</a>
+        </div>
+
+        <div class="course-card">
+          <h3>Корейский язык</h3>
+          <p>Курс K-Pop Culture & Language. Подготовка к TOPIK I.</p>
+          <span class="price">4800 сом / мес</span>
+          <a href="#contact" class="btn">Подробнее</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="container">
+      <h2>Часто задаваемые вопросы</h2>
+      <div class="faq-container">
+        
+        <div class="faq-item">
+          <div class="faq-question">Какой график занятий?</div>
+          <div class="faq-answer">
+            У нас есть утренние, дневные и вечерние группы. Также возможны индивидуальные занятия в удобное для вас время.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Выдаете ли вы сертификат?</div>
+          <div class="faq-answer">
+            Да, по окончании каждого уровня вы проходите тестирование и получаете сертификат нашей школы.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Есть ли пробный урок?</div>
+          <div class="faq-answer">
+            Первый пробный урок в группе абсолютно бесплатный. Запишитесь через форму ниже!
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2>Запишись на пробный урок</h2>
+      <form class="contact-form">
+        <div class="form-group">
+          <label for="name">Ваше имя:</label>
+          <input type="text" id="name" class="form-control" placeholder="Иван Иванов" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Номер телефона:</label>
+          <input type="tel" id="phone" class="form-control" placeholder="+996 (___) __-__-__" required>
+        </div>
+        <div class="form-group">
+          <label for="lang">Интересующий язык:</label>
+          <select id="lang" class="form-control">
+            <option>Английский</option>
+            <option>Японский</option>
+            <option>Корейский</option>
+          </select>
+        </div>
+        <button type="submit" class="btn">Отправить заявку</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2024 LinguaStart. Все права защищены.</p>
+      <p>Бишкек, ул. Абдрахманова, 105 | +996 555 123 456</p>
+    </div>
+  </footer>
+
+  <script>
+    
+   
+    window.addEventListener('load', function() {
+      // Это окно всплывет сразу при загрузке страницы
+      alert("Ты Уверен?"); 
+    });
+
+
+    
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    
+    faqItems.forEach(item => {
+      item.addEventListener('click', () => {
+       
+        const isActive = item.classList.contains('active');
+        
+        
+        faqItems.forEach(el => el.classList.remove('active'));
+        
+       
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+  </script>
+
+</body>
+</html>
